@@ -555,3 +555,23 @@ function limpar(valor) {
 carregarProdutosDaPlanilha();
 
 document.getElementById("loading").style.display = "none";
+
+// BLOQUEAR PEDIDOS FORA DO HORÁRIO
+const enviarWhatsOriginal = enviarWhats;
+
+enviarWhats = function() {
+    if (!lojaEstaAberta()) {
+        alert("Estamos fechados! Nosso atendimento é das 18h às 23h30.");
+        return;
+    }
+
+    enviarWhatsOriginal();
+};
+
+function lojaEstaAberta() {
+    const agora = new Date();
+    const dia = agora.getDay();
+    const hora = agora.getHours() + agora.getMinutes() / 60;
+
+    return dia !== 2 && hora >= 18 && hora < 23.5;
+}
